@@ -134,4 +134,4 @@ To point it at different repos, edit `REPOS` at the top of `scripts/fetch.py`.
 
 DuckDB + Pandas + Matplotlib + the GitHub GraphQL API. No frameworks, no notebooks, just scripts you can run end-to-end in under two minutes from a fresh clone.
 
-MIT. Built by [Charlie Tonneslan](https://charlietonneslan.dev).
+MIT. Built by [Charlie Tonneslan](https://c-tonneslan-portfolio.vercel.app/).
