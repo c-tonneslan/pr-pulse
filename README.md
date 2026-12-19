@@ -43,6 +43,8 @@ The merge rate by `authorAssociation` (GitHub's classification of how the PR ope
 | CONTRIBUTOR (has a prior merge here) | 1,968 | 69.0% |
 | NONE (no prior relationship) | 920 | **2.1%** |
 
+These four rows add up to 4,727, not 4,750. `analyze.py` only prints association buckets with at least 50 PRs (`HAVING n >= 50`), so the other 23 PRs sit in rarer GitHub values that fell under that cutoff. They aren't `FIRST_TIME_CONTRIBUTOR` (that bar is empty in the chart) or null (nulls are folded into `NONE`), so they're some mix of `OWNER`, `FIRST_TIMER` and `MANNEQUIN`. The raw data isn't committed, so the exact split isn't recorded here.
+
 That 2% on `NONE` is the most striking number in the dataset. It's saying: the second GitHub flags you as a stranger to a repo, your PR is essentially dead on arrival. The merge rate is so close to zero that I went back and double-checked the parsing.
 
 What's actually in that 920-PR bucket? A mix of:
@@ -111,6 +113,7 @@ PRs with zero formal reviews merge at 29%. PRs with one review merge at 84%. The
 
 - **24 repos isn't a universe.** Different ecosystems have different cultures. Bitcoin's review process is on a different planet from Vite's. I tried to pick a mix.
 - **`authorAssociation` is per-repo.** A "non-member" of `tokio-rs/tokio` might be a long-time maintainer of three other major Rust crates. The category captures permissions, not expertise.
+- **`authorAssociation` is a current snapshot, not the status at PR time.** The API returns the author's relationship to the repo as of the crawl. Once a first-time contributor's PR is merged they have a commit in the repo, so that PR (and their earlier ones) comes back labeled `CONTRIBUTOR`. First-timers whose PR succeeded get moved out of `NONE`/`FIRST_TIME_CONTRIBUTOR`, which leaves mostly the unmerged ones behind. That biases the first-timer merge rate downward (the 2.1% above is a floor, not a fair estimate) and nudges `CONTRIBUTOR` up.
 - **Closed-not-merged includes spam.** Some projects close stale-but-valid PRs; others close obvious junk. Both are "not merged" but they're different signals. The `NONE` bucket is probably mostly the latter.
 - **All timestamps are UTC.** The day-of-week chart would look different sliced per the contributor's local time, which I didn't try to recover.
 - **Recent only.** Last 200 closed PRs per repo, so older patterns don't show up. Useful for "current state of OSS" but not for trends over time.
