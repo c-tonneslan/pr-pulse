@@ -137,7 +137,7 @@ def chart_dow_pattern(df: pd.DataFrame) -> None:
     g = df.groupby("day_of_week").agg(opened=("merged", "size"), merge_rate=("merged", "mean")).reindex(order)
 
     fig, ax1 = plt.subplots(figsize=(9, 4.5))
-    bars = ax1.bar(order, g["opened"], color="#3a9e8a", edgecolor="#2a7e6a")
+    ax1.bar(order, g["opened"], color="#3a9e8a", edgecolor="#2a7e6a")
     ax1.set_ylabel("PRs opened", color="#3a9e8a")
     ax1.tick_params(axis="y", labelcolor="#3a9e8a")
 
