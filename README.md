@@ -1,5 +1,7 @@
 # pr-pulse
 
+[![CI](https://github.com/c-tonneslan/pr-pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/c-tonneslan/pr-pulse/actions/workflows/ci.yml)
+
 What actually predicts whether a pull request gets merged?
 
 I pulled the last 200 closed PRs from 24 large open source repos across Go, Rust, TypeScript, Python, and C/C++ (4,750 PRs total), loaded them into DuckDB, and looked at what correlates with merge rate. Findings below; code is in [`scripts/`](scripts/).
